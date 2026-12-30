@@ -1,0 +1,1 @@
+# Termografia_copia
