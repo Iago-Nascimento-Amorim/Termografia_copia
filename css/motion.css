@@ -1,0 +1,63 @@
+/* Só movimento e toque: nada de cor, layout ou posição */
+main{overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:auto}
+.scroll-fill,.legend-list,.modal-sheet,.canvas-expand__toolbar{overscroll-behavior:contain}
+button{touch-action:manipulation}
+button,.app-header,.bottom-nav{user-select:none;-webkit-user-select:none}
+
+/* Troca de telas */
+.view.active[data-enter="fwd"]{animation:in-fwd .26s cubic-bezier(.32,.72,0,1)}
+.view.active[data-enter="back"]{animation:in-back .26s cubic-bezier(.32,.72,0,1)}
+.view.active[data-enter="fade"],#view-newplate.active,.canvas-expand:not([hidden]){animation:in-fade .2s ease}
+@keyframes in-fwd{from{opacity:0;transform:translateX(28px)}}
+@keyframes in-back{from{opacity:0;transform:translateX(-28px)}}
+@keyframes in-fade{from{opacity:0}}
+
+/* Resposta ao toque (a propriedade scale não interfere em transform) */
+.btn,.btn-icon,.tool-btn,.brush-dot,.link-action,.nav-item,.card--pressable{transition:scale .12s ease,background-color .15s,color .15s,opacity .15s}
+.btn:active,.tool-btn:active,.link-action:active{scale:.97}
+.btn-icon:not(:disabled):active,.brush-dot:active,.nav-item:active{scale:.92}
+.card--pressable:active{scale:.985}
+.nav-item svg{transition:color .2s}
+
+/* Modais: sobem e descem */
+.modal-backdrop{opacity:0;pointer-events:none;transition:opacity .22s ease,display .26s allow-discrete}
+.modal-backdrop.active{opacity:1;pointer-events:auto}
+.modal-sheet{transform:translateY(100%);transition:transform .26s cubic-bezier(.32,.72,0,1)}
+.modal-backdrop.active .modal-sheet{transform:none}
+@starting-style{
+  .modal-backdrop.active{opacity:0}
+  .modal-backdrop.active .modal-sheet{transform:translateY(100%)}
+}
+.select-bar{animation:in-up .2s ease}
+@keyframes in-up{from{opacity:0;transform:translateY(12px)}}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---------- Ajustes de celular ---------- */
+.dev-test-corner{display:none}.dev-test-corner.show{display:flex}
+#view-home{justify-content:flex-start}
+/* textos longos não quebram os cards */
+.card-row>div{min-width:0}
+.card-title,.card-sub,.legend-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.field select{min-width:0;max-width:100%;text-overflow:ellipsis}
+.modal-sheet__body,.temp-value{overflow-wrap:anywhere}
+/* editor: rola a página em vez de amassar */
+#view-newplate{flex:0 0 auto;min-height:auto}
+#view-newplate .zone-canvas-wrap{flex:0 0 auto;aspect-ratio:4/3}
+#view-newplate .zone-toolbar{gap:8px}
+#view-newplate .zone-toolbar .btn-icon{width:46px;height:46px}
+#view-newplate .zone-toolbar .tool-btn{padding:0 .8em}
+#view-newplate .legend-list{height:auto;min-height:56px;max-height:22dvh}
+#view-newplate>*{flex-shrink:0}
+/* barra da seleção cabe na tela */
+.select-bar{flex-wrap:wrap;gap:6px}
+.select-bar strong{flex:1;min-width:0;line-height:1.2}
+.select-bar .tool-btn{padding:0 .7em}
+@media (orientation:landscape){
+  .canvas-expand__toolbar{flex-wrap:nowrap;width:clamp(200px,24dvh,280px)}
+  .canvas-expand__toolbar>*,.canvas-expand__field-slot>*{flex-shrink:0}
+  .canvas-expand__toolbar .field{min-width:0}
+  .zone-toolbar--modal{flex-wrap:nowrap}
+  .zone-toolbar--modal .zone-toolbar__group{flex-direction:row;flex-wrap:wrap;justify-content:center;border-radius:18px}
+}
+.modal-backdrop{z-index:70}
